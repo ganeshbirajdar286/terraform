@@ -54,6 +54,8 @@ resource aws_instance my_instance{
   security_groups=[aws_default_vpc.default.name]
   instance_type="t2.micro"   ## i can use a variable which is create in anthor file for eg:- var.ec2_instance_type
   ami= var.ec2_ami_id  #  ubuntu ami id
+  user_data = file("install_nginx.sh") #user_data is for read file and install the other application on ec2  . user_data is run one the ec2 instance is createe then after that it woont run
+
 
   root_block_device{
    volume_size=15
