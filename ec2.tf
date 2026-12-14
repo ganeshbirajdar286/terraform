@@ -55,6 +55,7 @@ resource "aws_instance" "my_instance" {
        TWS-Junoon-automate-medium="t2.medium"
   }) #meta argument  # for_each create the no of instance as the no of argument
   #count=2  # this will create the instance of that no of count . count is meat argument
+  depends_on = [aws_security_group.my_security_group] # this tell on which block this depends
   key_name        = aws_key_pair.deployer.key_name
   security_groups = [aws_default_vpc.default.name]
   instance_type   = "t2.micro" ## i can use a variable which is create in anthor file for eg:- var.ec2_instance_type
