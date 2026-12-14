@@ -65,7 +65,7 @@ resource "aws_instance" "my_instance" {
 
 
   root_block_device {
-    volume_size = 15
+    volume_size = var.env == "prd" ? 20 : var.ec2_default_root_storage_size
     volume_type = "gp3"
   }
 
