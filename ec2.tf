@@ -52,8 +52,8 @@
 resource aws_instance my_instance{
   key_name= aws_key_pair.deployer.key_name
   security_groups=[aws_default_vpc.default.name]
-  instance_type="t2.micro"
-  ami="ami-0cb91c7de36eed2cb"  #  ubuntu ami id
+  instance_type="t2.micro"   ## i can use a variable which is create in anthor file for eg:- var.ec2_instance_type
+  ami= var.ec2_ami_id  #  ubuntu ami id
 
   root_block_device{
    volume_size=15
