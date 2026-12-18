@@ -21,6 +21,12 @@ variable "ec2_ami_id" {
 
 
 variable "env" {
-  default = "prd"
+  default = "dev"
   type    = string
+}
+
+
+local{
+  region= "us-east-2"
+  name="tws-eks-cluster"
 }
